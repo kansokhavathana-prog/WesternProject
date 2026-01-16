@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Western University</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Navbar */
+        .top-navbar {
+            display: flex;
+            justify-content: space-between;
+            background: #0b3c5d;
+            color: white;
+            height: 50px;
+            align-items: center;
+            
+        }
+        .name {
+            display:flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            padding-left: 30px;
+        }
+
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            padding-right:20px; 
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* Header */
+        .main-header {
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            width: 50px;
+            padding-left: 75px;
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #0b3c5d;
+            font-weight: bold;
+
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+        }
+
+        .hero img {
+            width: 100%;
+            height: 550px;
+            object-fit:cover;
+            
+        }
+
+        .welcome {
+            position: absolute;
+            bottom: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            background: rgba(11, 60, 93, 0.75);
+            padding: 12px 28px;
+            font-size: 34px;
+            letter-spacing: 2px;
+            animation: welcomeUp 1.3s ease;
+        }
+
+        @keyframes welcomeUp {
+            from {
+                opacity: 0;
+                bottom: 10%;
+            }
+            to {
+                opacity: 1;
+                bottom: 20%;
+            }
+        }
+        .welcome h1{
+            text-align: center;
+            font-size: small;
+        }
+        .welcome p{
+             text-align: center;
+             font-size: small;
+
+        }
+    
+        /* Choose Program */
+        .choose-programs {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .choose-programs h2{
+            color: #0b3c5d;
+            margin-bottom: 60px;
+            font-size: 32px;
+        }
+        .programs-items {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .program-box {
+            width: 250px;
+            padding: 20px;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .program-box h3 {
+            margin: 0;
+        }
+
+        /* Dropdown majors */
+        .dropdown {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .program-box a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            margin: 6px 0;
+            font-size: 14px;
+        }
+        .programs-items .program-box {
+            display: inline-block;
+            margin-right: 20px;
+        }
+
+        .program-box a:hover {
+            text-decoration: underline;
+        }
+
+        .program-box:hover .dropdown {
+            display: block;
+        }
+
+        .red { background: #c0392b; }
+        .blue { background: #2980b9; }
+
+        /* Admissions Process */
+        .admissions {
+            background: #f8f9fa;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .admissions h2 {
+            color: #0b3c5d;
+            margin-bottom: 60px;
+            font-size: 32px;
+        }
+
+        .admissions-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .admission-step {
+            background: #fff;
+            padding: 25px;
+            width: 250px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .admission-step h3 {
+            color: #2980b9;
+            margin-bottom: 10px;
+        }
+
+        .admission-step p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Information News */
+        .information-news {
+            background: #fff;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .information-news h2 {
+             color: #0b3c5d;
+             margin-bottom: 60px;
+             font-size: 32px;
+        }
+
+        .news-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .news-item {
+            background: #f0f0f0;
+            padding: 20px;
+            width: 280px;
+            border-radius: 10px;
+        }
+
+        .news-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .news-item h3 {
+            color: #c0392b;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .news-item p {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #333;
+        }
+
+        /* Footer */
+        footer {
+        background: #0a2a66;
+        color: #fff;
+        padding: 30px 40px;
+        text-align: center;
+        }
+
+
+        footer p { font-size: 14px; }
+
+
+        @media (max-width: 768px) {
+        .about { grid-template-columns: 1fr; }
+        .hero h1 { font-size: 34px; }
+        }
+        /* menu */
+    /* ====== NAVBAR CONTAINER ====== */
+    .menu-bar {
+      background: #d4f0f7;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+    }
+
+    /* ====== CUSTOM DROPDOWN ====== */
+    .menu-item {
+      position: relative;
+      width: auto;
+      text-align: center;
+    }
+
+    .menu-btn {
+      width: 100%;
+      padding: 10px;
+      background: transparent;
+      border: none;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .menu-list {
+      display: none;
+      /* display: flex; */
+      padding: 10px;
+      position: absolute;
+      justify-content: center;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background: white;
+      border: 1px solid #ddd;
+      list-style: none;
+      z-index: 1000;
+    }
+
+    .menu-list li a {
+      display: block;
+      text-align: center;
+      padding: 2px;
+      text-decoration: none;
+      color: #333;
+    }
+
+    .menu-list li a:hover {
+      background-color: #f1f1f1;    
+    }
+    .menu-btn:hover {
+     color: #3127a1;
+     text-decoration-thickness: 10px;
+    }
+
+
+    .menu-item:hover .menu-list {
+      display: block;
+    }
+
+    </style>
+</head>
+
+<body>
+<!-- Top Navbar -->
+
+<nav class="top-navbar">
+    <div class="name">Western University</div>
+    <ul class="nav-links">
+        <li><a href="/html/login.html">Sign in </a></li>
+    </ul>
+</nav>
+
+<!-- Header -->
+<header class="main-header">
+    <div class="navbar-container">
+        <div class="logo">
+            <img src="/image/logo_wu_1.png" alt="Logo">
+        </div>
+        <ul class="menu">
+            <li><a href="#">Scholarships</a></li>
+            <li><a href="#">Faculty</a></li>
+        </ul>
+    </div>
+    <menu class="menu-bar">
+  
+      <div class="menu-item">
+        <button class="menu-btn">About Us</button>
+        <ul class="menu-list">
+          <li><a href="/html/dashboard.html">My Major</a></li>
+          <li><a href="/html/dashboard.html">My Courses</a></li>
+          <li><a href="/html/dashboard.html">My Grades</a></li>
+          <li><a href="#">My Library</a></li>
+        </ul>
+      </div>
+  
+      <div class="menu-item">
+        <button class="menu-btn">Faculties</button>
+        <ul class="menu-list">
+          <li><a href="#">Engineering</a></li>
+          <li><a href="#">Business</a></li>
+          <li><a href="#">IT</a></li>
+        </ul>
+      </div>
+  
+      <div class="menu-item">
+        <button class="menu-btn">After Graduated</button>
+        <ul class="menu-list">
+          <li><a href="#">Jobs</a></li>
+          <li><a href="#">Internship</a></li>
+        </ul>
+      </div>
+  
+      <div class="menu-item">
+        <button class="menu-btn">Office</button>
+        <ul class="menu-list">
+          <li><a href="#">Registrar</a></li>
+          <li><a href="#">Finance</a></li>
+        </ul>
+      </div>
+  
+      <div class="menu-item">
+        <button class="menu-btn">Event</button>
+        <ul class="menu-list">
+          <li><a href="#">Seminar</a></li>
+          <li><a href="#">Workshop</a></li>
+        </ul>
+      </div>
+  
+    </menu>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+    <img src="/image/584268905_1270820328397922_8767699416295636917_n.jpg">
+    <div class="welcome">
+        <h1>Welcome to WU</h1>
+        <p>Explore Our Major Programs and Start your Future</p>
+    </div>
+        
+</section>
+
+<!-- Choose Major -->
+<section class="choose-programs">
+    <h2>Choose Major Program</h2>
+
+    <div class="programs-items">
+
+        <!-- Bachelor's Degree Dropdown -->
+        <div class="program-box red">
+            <h3>Bachelor's Degree</h3>
+            <div class="dropdown">
+                <button class="btn btn-danger dropdown-toggle" type="button" id="bachelorDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    Choose a Program
+                </button>
+                <div class="dropdown-menu" aria-labelledby="bachelorDropdown">
+                    <a class="dropdown-item" href="#">Computer Science</a>
+                    <a class="dropdown-item" href="#">Database</a>
+                    <a class="dropdown-item" href="#">Computer Networking</a>
+                    <a class="dropdown-item" href="#">Graphic Design</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Master's Degree Dropdown -->
+        <div class="program-box blue">
+            <h3>Master's Degree</h3>
+            <div class="dropdown">
+                <button class="btn btn-primary dropdown-toggle" type="button" id="masterDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    Choose a Program
+                </button>
+                <div class="dropdown-menu" aria-labelledby="masterDropdown">
+                    <a class="dropdown-item" href="#">Cyber Security</a>
+                    <a class="dropdown-item" href="#">Data Science</a>
+                    <a class="dropdown-item" href="#">AI & Machine Learning</a>
+                    <a class="dropdown-item" href="#">Web Development</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Admissions Process -->
+<section class="admissions">
+    <h2>Admissions Process</h2>
+    <div class="admissions-container">
+        <div class="admission-step">
+            <h3>1. Apply Online</h3>
+            <p>Complete the online application form with your personal and academic details. Make sure all information is accurate.</p>
+        </div>
+        <div class="admission-step">
+            <h3>2. Submit Documents</h3>
+            <p>Upload transcripts, certificates, and identification documents. International students may need additional documents.</p>
+        </div>
+        <div class="admission-step">
+            <h3>3. Interview & Evaluation</h3>
+            <p>Attend an interview or assessment if required. Our admissions team evaluates all applications carefully.</p>
+        </div>
+        <div class="admission-step">
+            <h3>4. Admission Result</h3>
+            <p>Receive your admission decision via email. Accepted students will get instructions for enrollment and orientation.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Updated Information News Section -->
+<section class="information-news">
+    <h2>Latest News & Events</h2>
+    <div class="news-container">
+        <div class="news-item">
+            <img src="/image/photo_2025-12-28_18-59-11.jpg" alt="Event 1">
+            <h3>Open House 2026</h3>
+            <p>Join us for our annual Open House to meet faculty, explore programs, and learn more about Western University.</p>
+        </div>
+        <div class="news-item">
+            <img src="/image/photo_2025-12-25_16-55-16.jpg" alt="Event 2">
+            <h3>Scholarship Announcement</h3>
+            <p>Western University announces scholarships for high-achieving students applying for the 2026 academic year.</p>
+        </div>
+        <div class="news-item">
+            <img src="/image/image.png" alt="Event 3">
+            <h3>Charity for the Year​ </h3>
+            <p>The leadership of Western University and Western International School has allocated funds from charitable donations received from various philanthropists to support soldiers and displaced civilians affected by the incursions along the Cambodia-Thailand border. This humanitarian assistance was provided through:
+                The Ministry of Education, Youth, and Sports, with a total fund of 40,000,000 riels (forty million riels).
+                The Association of Higher Education Institutions, with a total fund of 12,000,000 riels (twelve million riels).
+                This effort reflects the long-standing spirit of "One Nation, One Voice, One Heart," which represents a shared responsibility among national leadership, the private sector, and citizens to support and unite in standing together during this severe national crisis.</p>
+        </div>
+    </div>
+</section>
+<footer>
+    <div style=" max-width:1200px;margin:auto; display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:30px;text-align: left;")>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <h3 style="margin-bottom:10px;">Quick Links</h3>
+      <p>History</p>
+      <p>Vision – Mission – Value</p>
+      <p>FAQs</p>
+      <p>Career Opportunities</p>
+      <p>Current Weather at WU</p>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:4px;">
+      <h3 style="margin-bottom:6px;">Explore</h3>
+      <p>Student Life</p>
+      <p>News & Events</p>
+      <p>Tuition Fee</p>
+      <p>Scholarships</p>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:4px;">
+      <h3 style="margin-bottom:6px;">Faculties</h3>
+      <p>Faculty of Business and Management</p>
+      <p>Faculty of Digital Technologies</p>
+      <p>Faculty of Law and Public Administration</p>
+      <p>Faculty of Social Sciences and humanities</p>
+      <p>Faculty of Graduate Studies</p>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <h3 style="margin-bottom:10px;">Contact Us</h3>
+      <p><strong>Address:</strong><br>Address: No 145, St.608 Corner St.313<br>Sangkat Sterng Mean chey,Khan Mean Chey<br>Phnom Penh, Cambodia</p>
+      <p><strong>Phone:</strong> 096 8000 118 </p>
+      <p><strong>Email:</strong> info_wu@westernuniversity.edu.kh</p>
+    </div>
+
+    </div>
+    <hr style="margin:30px 0;border:0;border-top:1px solid rgba(255,255,255,0.3);">
+    <p style="text-align:center;font-size:14px;">© 2026 Western University. All Rights Reserved.</p>
+</footer>
+</footer>
+</body>
+</html>
+
+

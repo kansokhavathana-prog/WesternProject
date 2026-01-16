@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Signup Page</title>
+    <link rel="stylesheet" href="/stylelogin.css/style.css">
+    <style>
+        * {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #6c7cff, #7b5cff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: #efe8e8;
+    width: 380px;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* center title */
+.container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* form controls spacing */
+.container form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    /* 👈 equal space between boxes */
+}
+
+/* inputs */
+.container input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* focus effect */
+.container input:focus {
+    outline: none;
+    border-color: #6c7cff;
+    box-shadow: 0 0 0 3px rgba(108, 124, 255, 0.15);
+}
+
+/* button */
+.container button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: none;
+    background: #6c7cff;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* links */
+.links {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.links a {
+    color: #6c7cff;
+    text-decoration: none;
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Create Account</h2>
+
+        <form>
+            <input type="text" placeholder="Username" required>
+
+            <input type="email" placeholder="Email" required>
+
+            <input type="phonen number" placeholder="Phone number" required>
+
+            <input type="password" placeholder="Create Password" required>
+
+            <input type="password" placeholder="Confirm Password" required>
+
+            <button type="submit">Sign Up</button>
+
+            <div class="links">
+                <a href="/html/index.html">Forgot Password?</a>
+                <p>Already have an account? <a href="/html/dashboard.html">Login</a></p>
+            </div>
+        </form>
+    </div>
+
+</body>
+
+</html>
